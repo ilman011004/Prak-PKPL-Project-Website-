@@ -1,0 +1,29 @@
+/* Navbar transparan dengan blur */
+.navbar {
+    @apply flex items-center justify-between bg-gray-300/80 backdrop-blur px-6 py-3 shadow;
+}
+
+/* Link navbar transparan */
+.nav-link {
+    @apply px-4 py-2 rounded bg-white/40 hover:bg-white/60 transition;
+}
+
+/* Bagian Tentang Kami */
+.tentang-section {
+    @apply flex flex-col md:flex-row items-center md:items-start gap-8 px-8 py-12 bg-white;
+}
+
+/* Kotak foto abu-abu */
+.foto-box {
+    @apply bg-gray-300 h-40 w-40 flex items-center justify-center font-bold;
+}
+
+/* Card Program */
+.program-card {
+    @apply bg-white h-72 w-full rounded shadow;
+}
+
+/* Card Berita */
+.berita-card {
+    @apply bg-gray-300 h-32 rounded shadow;
+}
