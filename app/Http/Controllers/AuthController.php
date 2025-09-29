@@ -15,7 +15,7 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $request->validate([
-            'email' => 'required|email',
+            'email'    => 'required|email',
             'password' => 'required'
         ]);
 
@@ -38,8 +38,8 @@ class AuthController extends Controller
             $token = $admin->createToken('admin-token')->plainTextToken;
             return response()->json([
                 'message' => 'Login berhasil',
-                'token' => $token,
-                'admin' => $admin
+                'token'   => $token,
+                'admin'   => $admin
             ]);
         }
 
@@ -57,21 +57,18 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $request->validate([
-            'email' => 'required|email|unique:admins,email',
+            'email'    => 'required|email|unique:admins,email',
             'password' => 'required|min:6|confirmed',
         ]);
 
-        $admin = Admins::create([
-            'email' => $request->email,
+        Admins::create([
+            'email'    => $request->email,
             'password' => Hash::make($request->password),
         ]);
 
-        // login otomatis setelah daftar
-        Auth::login($admin);
-        $request->session()->regenerate();
-
-        return redirect()->route('admin.dashboard')
-                         ->with('success', 'Akun berhasil dibuat dan login otomatis!');
+        // 🚫 Hapus auto login, redirect ke halaman login
+        return redirect()->route('login')
+                         ->with('success', 'Registrasi berhasil! Silakan login dengan akun Anda.');
     }
 
     /**

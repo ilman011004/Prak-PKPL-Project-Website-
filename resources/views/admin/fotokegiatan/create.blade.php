@@ -3,7 +3,7 @@
 @section('content')
 <div class="container">
     <h2>Tambah Foto Kegiatan untuk {{ $program->title }}</h2>
-    <form action="{{ route('programs.fotokegiatan.store', $program) }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('fotokegiatan.store', $program) }}" method="POST" enctype="multipart/form-data">
         @csrf
         <div class="mb-3">
             <label>Foto</label>
